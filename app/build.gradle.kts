@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    id("com.google.devtools.ksp")
+    kotlin("plugin.serialization") version "2.0.21"
 }
 
 android {
@@ -60,4 +62,12 @@ dependencies {
     implementation("io.ktor:ktor-client-android:3.3.3")
     implementation("io.github.jan-tennert.supabase:storage-kt")
     implementation(libs.coil.compose)
+    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.8.4")
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+    implementation(libs.material)
+    implementation(libs.androidx.compose.material.icons.extended)
+    implementation("com.google.android.gms:play-services-auth:21.0.0")
 }
